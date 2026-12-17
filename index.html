@@ -2,34 +2,186 @@
 <html lang="it">
 <head>
   <meta charset="utf-8" />
-  <title>Test connessione Supabase CDMSI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CDMSI – Gestionale Turni Consulenti</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <h2>Test rete ufficio → Supabase</h2>
-  <pre id="esito">Verifica in corso...</pre>
 
-  <script type="module">
-    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+  <!-- SCHERMATA LOGIN -->
+  <main id="login-view" class="login-wrap">
+    <section class="login-card">
+      <div class="brand-bar"></div>
+      <h1>CDMSI – Turni Consulenti</h1>
+      <p class="muted">Accesso riservato a coordinamento, responsabili d’area e accoglienza.</p>
 
-    const SUPABASE_URL = 'INCOLLA_QUI_PROJECT_URL';
-    const SUPABASE_ANON_KEY = 'INCOLLA_QUI_CHIAVE_ANON_PUBLIC';
+      <form id="login-form">
+        <label>
+          Email istituzionale
+          <input id="login-email" type="email" required autocomplete="username" />
+        </label>
+        <label>
+          Password
+          <input id="login-password" type="password" required autocomplete="current-password" />
+        </label>
+        <div id="login-error" class="error-box hidden"></div>
+        <button id="login-btn" type="submit" class="btn-primary full-width">Accedi</button>
+      </form>
+    </section>
+  </main>
 
-    const out = document.getElementById('esito');
-    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  <!-- APPLICAZIONE PRINCIPALE -->
+  <div id="app-view" class="hidden">
+    <header class="topbar">
+      <div class="topbar-left">
+        <strong>CDMSI</strong>
+        <span class="sep">|</span>
+        <span>Gestionale Turni</span>
+      </div>
+      <div class="topbar-right">
+        <span id="user-badge" class="user-badge"></span>
+        <a id="btn-print-today" href="stampa.html" target="_blank" class="btn-secondary">
+          🖨️ Foglio Giornata
+        </a>
+        <button id="btn-logout" type="button" class="btn-ghost">Esci</button>
+      </div>
+    </header>
 
-    try {
-      const { data, error } = await supabase.from('aree').select('*');
-      if (error) {
-        out.textContent = 'Risposta DB con errore:\n' + JSON.stringify(error, null, 2);
-      } else {
-        out.textContent =
-          'Connessione OK!\n' +
-          'Righe visibili senza login: ' + data.length + '\n' +
-          '(Se è 0, è perfetto: la rete passa e la sicurezza RLS sta proteggendo i dati).';
-      }
-    } catch (err) {
-      out.textContent = 'Blocco rete o errore script:\n' + err.message;
-    }
-  </script>
+    <div class="container">
+      <div id="alert-banner" class="alert-banner hidden"></div>
+
+      <nav id="main-tabs" class="tabs">
+        <button type="button" class="tab-btn active" data-tab="calendar">Calendario Turni</button>
+        <button type="button" class="tab-btn hidden" data-tab="admin">Amministrazione</button>
+      </nav>
+
+      <!-- TAB CALENDARIO -->
+      <section id="tab-calendar" class="card">
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <button id="btn-prev-month" type="button" class="btn-secondary" title="Mese precedente">◀</button>
+            <select id="cal-month" aria-label="Mese">
+              <option value="1">Gennaio</option>
+              <option value="2">Febbraio</option>
+              <option value="3">Marzo</option>
+              <option value="4">Aprile</option>
+              <option value="5">Maggio</option>
+              <option value="6">Giugno</option>
+              <option value="7">Luglio</option>
+              <option value="8">Agosto</option>
+              <option value="9">Settembre</option>
+              <option value="10">Ottobre</option>
+              <option value="11">Novembre</option>
+              <option value="12">Dicembre</option>
+            </select>
+            <input id="cal-year" type="number" min="2025" max="2035" class="year-input" aria-label="Anno" />
+            <button id="btn-next-month" type="button" class="btn-secondary" title="Mese successivo">▶</button>
+          </div>
+          <div class="toolbar-group">
+            <button id="btn-open-recurrence" type="button" class="btn-primary">
+              + Applica ricorrenza sul mese
+            </button>
+          </div>
+        </div>
+
+        <div id="calendar-container"></div>
+      </section>
+
+      <!-- TAB AMMINISTRAZIONE (solo admin) -->
+      <section id="tab-admin" class="card hidden">
+        <div class="subtabs">
+          <button type="button" class="subtab-btn active" data-subtab="chiusure">Giorni aperti / chiusi</button>
+          <button type="button" class="subtab-btn" data-subtab="consulenti">Elenco consulenti</button>
+          <button type="button" class="subtab-btn" data-subtab="log">Storico modifiche</button>
+        </div>
+
+        <div id="admin-chiusure" class="admin-pane">
+          <div class="inline-bar">
+            <span>Modifica le aperture del mese selezionato nel calendario oppure genera un nuovo anno:</span>
+            <div class="toolbar-group">
+              <input id="gen-year-input" type="number" value="2028" min="2025" max="2040" class="year-input" />
+              <button id="btn-gen-year" type="button" class="btn-secondary">Genera anno</button>
+            </div>
+          </div>
+          <div id="admin-days-container"></div>
+        </div>
+
+        <div id="admin-consulenti" class="admin-pane hidden">
+          <form id="add-cons-form" class="inline-form">
+            <input id="cons-nome" type="text" placeholder="Es. M. Rossi" required />
+            <select id="cons-area">
+              <option value="">Tutte le aree (trasversale)</option>
+            </select>
+            <button type="submit" class="btn-primary">Aggiungi consulente</button>
+          </form>
+          <div id="admin-cons-container"></div>
+        </div>
+
+        <div id="admin-log" class="admin-pane hidden">
+          <div class="inline-bar">
+            <span>Ultime 60 modifiche registrate automaticamente sui turni.</span>
+            <button id="btn-refresh-log" type="button" class="btn-secondary">Aggiorna</button>
+          </div>
+          <div id="admin-log-container"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- MODALE SOSTITUZIONE RAPIDA -->
+  <div id="sub-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h2>Registra sostituzione</h2>
+      <p id="sub-info" class="info-box"></p>
+      <form id="sub-form">
+        <label>
+          Nuovo consulente presente (N. Cognome)
+          <select id="sub-select" required></select>
+        </label>
+        <div class="modal-actions">
+          <button id="sub-cancel" type="button" class="btn-ghost">Annulla</button>
+          <button type="submit" class="btn-primary">Conferma sostituzione</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODALE RICORRENZA MENSILE -->
+  <div id="recurrence-modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <h2>Applica turno ricorrente sul mese</h2>
+      <form id="rec-form">
+        <label>
+          Area
+          <select id="rec-area" required></select>
+        </label>
+        <label>
+          Giorno della settimana
+          <select id="rec-weekday" required>
+            <option value="1">Tutti i lunedì aperti</option>
+            <option value="2">Tutti i martedì aperti</option>
+            <option value="3">Tutti i mercoledì aperti</option>
+            <option value="4">Tutti i giovedì aperti</option>
+            <option value="5">Tutti i venerdì aperti</option>
+          </select>
+        </label>
+        <label>
+          Consulente
+          <select id="rec-cons" required></select>
+        </label>
+        <label class="toggle-inline">
+          <input id="rec-overwrite" type="checkbox" />
+          <span>Sovrascrivi anche i giorni già assegnati</span>
+        </label>
+        <div class="modal-actions">
+          <button id="rec-cancel" type="button" class="btn-ghost">Annulla</button>
+          <button type="submit" class="btn-primary">Applica al mese</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script type="module" src="js/app.js"></script>
 </body>
 </html>
