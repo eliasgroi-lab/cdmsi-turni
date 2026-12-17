@@ -1,0 +1,255 @@
+:root {
+  --primary: #CC2929;
+  --text: #181c22;
+  --muted: #5b6472;
+  --border: #cfd5dd;
+  --border-dark: #9aa3b2;
+  --bg-screen: #e9edf2;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg-screen);
+  color: var(--text);
+  font-size: 13.5px;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.hidden { display: none !important; }
+
+/* Toolbar a schermo */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #ffffff;
+  border-bottom: 2px solid var(--primary);
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+.toolbar-left, .toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.sep { color: var(--border); }
+
+input[type="date"] {
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.btn-primary, .btn-sec, .btn-link {
+  padding: 7px 13px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: #a61f1f; }
+.btn-sec { background: #fff; color: var(--text); border-color: var(--border); }
+.btn-sec:hover { background: #f3f5f8; }
+.btn-link { color: var(--text); padding-left: 4px; }
+.btn-link:hover { color: var(--primary); }
+
+.notice-box {
+  max-width: 440px;
+  margin: 60px auto;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px;
+  text-align: center;
+}
+
+/* Anteprima foglio A4 a schermo */
+.sheet {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 18px auto 32px;
+  background: #ffffff;
+  padding: 12mm 14mm 12mm;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+.sheet-top-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 5px;
+  background: var(--primary);
+}
+
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 2px solid var(--text);
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  gap: 16px;
+}
+.sheet-org {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--primary);
+  font-weight: 700;
+}
+.sheet-header h1 {
+  margin: 2px 0 0;
+  font-size: 23px;
+  line-height: 1.1;
+}
+.sheet-date-box { text-align: right; }
+.sheet-date-main {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: #e7f6ec;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+.status-pill.closed {
+  background: #f1f5f9;
+  color: #475569;
+  border-color: #cbd5e1;
+}
+
+.closed-banner {
+  background: #f8fafc;
+  border: 1.5px solid #94a3b8;
+  border-left: 5px solid var(--primary);
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.sheet-section { margin-bottom: 16px; }
+.sheet-section h2 {
+  margin: 0 0 7px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+th, td {
+  border: 1px solid var(--border-dark);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: middle;
+}
+thead th {
+  background: #f3f4f6;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* Tabella 5 aree */
+.col-area { width: 34%; }
+.col-cons { width: 42%; }
+.col-note { width: 24%; }
+
+.area-name { font-weight: 600; font-size: 13.5px; }
+.cons-name { font-size: 15px; font-weight: 700; }
+.cons-sub-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.badge-sub {
+  background: #d97706;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+.orig-text {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.uncovered {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+}
+.closed-dash { color: var(--muted); font-style: italic; }
+.loading-cell { text-align: center; color: var(--muted); padding: 18px; }
+
+/* Tabella aule/eventi manuale */
+.ev-time { width: 16%; }
+.ev-room { width: 20%; }
+.ev-title { width: 44%; }
+.ev-ref { width: 20%; }
+.events-table tbody td { height: 28px; }
+
+/* Note di giornata */
+.notes-section { flex: 1; display: flex; flex-direction: column; }
+.notes-box {
+  flex: 1;
+  min-height: 28mm;
+  border: 1px solid var(--border-dark);
+  border-radius: 2px;
+}
+
+.sheet-footer {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Regole effettive di stampa A4 */
+@page {
+  size: A4 portrait;
+  margin: 10mm;
+}
+
+@media print {
+  body { background: #ffffff; }
+  .no-print { display: none !important; }
+  .sheet {
+    width: auto;
+    min-height: 277mm;
+    margin: 0;
+    padding: 4mm 2mm 0;
+    box-shadow: none;
+  }
+}
