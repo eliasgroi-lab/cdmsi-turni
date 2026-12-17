@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Foglio Giornata – CDMSI</title>
+  <link rel="stylesheet" href="css/print.css" />
+</head>
+<body>
+
+  <!-- BARRA CONTROLLI (nascosta in stampa) -->
+  <header class="toolbar no-print">
+    <div class="toolbar-left">
+      <a href="index.html" class="btn-link">← Torna al calendario</a>
+      <span class="sep">|</span>
+      <button id="btn-prev-day" type="button" class="btn-sec" title="Giorno precedente">◀</button>
+      <input id="date-picker" type="date" aria-label="Seleziona data" />
+      <button id="btn-next-day" type="button" class="btn-sec" title="Giorno successivo">▶</button>
+      <button id="btn-today" type="button" class="btn-sec">Oggi</button>
+    </div>
+    <div class="toolbar-right">
+      <button id="btn-print" type="button" class="btn-primary">🖨️ Stampa A4 / PDF</button>
+    </div>
+  </header>
+
+  <!-- AVVISO SE NON AUTENTICATO -->
+  <div id="auth-warning" class="notice-box no-print hidden">
+    <p>Per visualizzare e stampare il Foglio Giornata devi prima effettuare l’accesso.</p>
+    <a href="index.html" class="btn-primary">Vai al login</a>
+  </div>
+
+  <!-- FOGLIO A4 -->
+  <main id="sheet" class="sheet hidden">
+    <div class="sheet-top-bar"></div>
+
+    <header class="sheet-header">
+      <div>
+        <div class="sheet-org">Città dei mestieri della Svizzera italiana</div>
+        <h1>Foglio Giornata</h1>
+      </div>
+      <div class="sheet-date-box">
+        <div id="sheet-date-label" class="sheet-date-main">—</div>
+        <div id="sheet-status-pill" class="status-pill">Aperto</div>
+      </div>
+    </header>
+
+    <!-- BANNER CHIUSURA (visibile solo nei giorni chiusi) -->
+    <section id="closed-banner" class="closed-banner hidden">
+      <strong>Struttura chiusa:</strong> <span id="closed-reason"></span>
+    </section>
+
+    <!-- SEZIONE 1: CONSULENTI DI PRESIDIO -->
+    <section class="sheet-section">
+      <h2>Presidio consulenti per area</h2>
+      <table class="shifts-table">
+        <thead>
+          <tr>
+            <th class="col-area">Area</th>
+            <th class="col-cons">Consulente presente</th>
+            <th class="col-note">Note / Postazione</th>
+          </tr>
+        </thead>
+        <tbody id="shifts-tbody">
+          <tr><td colspan="3" class="loading-cell">Caricamento dati...</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SEZIONE 2: SPAZIO MANUALE AULE ED EVENTI (Fase 1) -->
+    <section class="sheet-section events-section">
+      <h2>Occupazione aule ed eventi del giorno</h2>
+      <table class="events-table">
+        <thead>
+          <tr>
+            <th class="ev-time">Orario</th>
+            <th class="ev-room">Aula / Luogo</th>
+            <th class="ev-title">Attività / Evento</th>
+            <th class="ev-ref">Referente</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+          <tr><td></td><td></td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- SEZIONE 3: NOTE RAPIDE ACCOGLIENZA -->
+    <section class="sheet-section notes-section">
+      <h2>Comunicazioni e note di giornata</h2>
+      <div class="notes-box"></div>
+    </section>
+
+    <footer class="sheet-footer">
+      <span id="print-timestamp">Stampato il —</span>
+      <span id="print-user">CDMSI – Uso interno</span>
+    </footer>
+  </main>
+
+  <script type="module" src="js/print.js"></script>
+</body>
+</html>
